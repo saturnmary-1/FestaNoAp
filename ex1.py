@@ -1,10 +1,19 @@
 nome = input("Digite seu nome: ")
 idade = int (input( "Digite sua idade: "))
 altura = float(input("Digite sua altura: "))
-genero = input("Você é homem ou mulher? ")
+genero = int(input("Digite (1) para masculino ou (2) para feminino: "))
 
+ehhomem = genero == 1
+ehmaior = idade >= 18
+ehalto = altura >= 1.70
 
-if (idade < 18 or  altura < 1.7 or genero == "homem"):
-	print(f"{nome} Nao entra")
+if ehmaior:
+	if ehhomem:
+		if ehalto:
+			print("Homem, pode entrar")
+		else:
+			print("Homem menor que 1,70 não pode entrar")
+	else:
+		print("Mulher, pode entrar")
 else:
-	print(f"pode entra, {nome}")
+	print("você é criança, não pode entrar")
